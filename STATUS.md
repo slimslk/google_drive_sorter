@@ -25,6 +25,7 @@
 - [x] Создан файл отслеживания прогресса [`STATUS.md`](./STATUS.md).
 - [x] Создан Google Colab-ноутбук [`drive_sorter_colab.ipynb`](./drive_sorter_colab.ipynb).
 - [x] Добавлены многопоточное чтение превью (`SNIPPET_WORKERS`), кеш сканирования (`drive_sorter_scan_cache.jsonl`) и чекпоинты классификации (`drive_sorter_classify_cache.jsonl`) с синхронизацией на Google Диск.
+- [x] Добавлена поддержка локальных GPU-движков без лимитов API: быстрые мультиязычные эмбеддинги (`local_embeddings_gpu`), локальная LLM Qwen (`local_qwen_gpu`), гибридная допроверка `low`-файлов (Шаг 7B), ускоренный многопоточный `gemini_api_fast` (`thinking_level="minimal"`) и параллельное перемещение на Шаге 9 (`MOVE_WORKERS`).
 - [x] Проведена валидация JSON-структуры ноутбука, AST-проверка всех Python-ячеек и unit-тесты чистых функций.
 - [x] Выполнен начальный коммит в Git.
 
@@ -49,4 +50,5 @@
 - Добавлены многопоточное чтение превью (`ThreadPoolExecutor` + `threading.local()`), возобновляемый кеш превью (`drive_sorter_scan_cache.jsonl`) и чекпоинт классификации Gemini (`drive_sorter_classify_cache.jsonl`) с автосинхронизацией на Google Диск.
 - Исправлен Шаг 1 (`pip install` без `-U` и без переустановки `pandas`/`pydantic`/`tqdm`) для устранения конфликтов с предустановленными пакетами Google Colab (`google-colab`, `google-adk`).
 - Обновлён список моделей Gemini на актуальные (`gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`) и добавлена автопроверка доступных моделей через `models.list()` на Шаге 2.
+- Добавлены локальные GPU-движки (`local_embeddings_gpu` на `multilingual-e5-large`/`bge-m3` и `local_qwen_gpu` на `Qwen2.5-3B`/`7B`/`Qwen3-4B`), гибридная допроверка спорных файлов (Шаг 7B), параллельный `gemini_api_fast` (`GEMINI_WORKERS`, `thinking_level="minimal"`), ТОП-15 крупных папок на Шаге 5, многопоточное перемещение на Шаге 9 (`MOVE_WORKERS`) и отключение шумных ворнингов `pypdf`/`googleapiclient.http`.
 - Выполнена валидация структуры `.ipynb`, AST-проверка и unit-тесты вспомогательных функций.
