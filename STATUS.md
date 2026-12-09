@@ -47,4 +47,5 @@
 - Определена архитектура решения: Colab `.ipynb` + Google Drive API v3 + Gemini API (`google-genai`) + произвольный список основных папок + `dry-run` + `rollback`.
 - Подготовлены `SKILLS.md`, `STATUS.md` и Google Colab-ноутбук `drive_sorter_colab.ipynb` (27 ячеек: сканирование, извлечение превью, 2-фазная классификация Gemini, предпросмотр + CSV, безопасное перемещение, откат и уборка пустых папок).
 - Добавлены многопоточное чтение превью (`ThreadPoolExecutor` + `threading.local()`), возобновляемый кеш превью (`drive_sorter_scan_cache.jsonl`) и чекпоинт классификации Gemini (`drive_sorter_classify_cache.jsonl`) с автосинхронизацией на Google Диск.
+- Исправлен Шаг 1 (`pip install` без `-U` и без переустановки `pandas`/`pydantic`/`tqdm`) для устранения конфликтов с предустановленными пакетами Google Colab (`google-colab`, `google-adk`).
 - Выполнена валидация структуры `.ipynb`, AST-проверка и unit-тесты вспомогательных функций.
