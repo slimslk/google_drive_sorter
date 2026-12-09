@@ -16,7 +16,7 @@
 |---|---|---|
 | Среда выполнения | Google Colab (`.ipynb`) | Не требует локальной настройки OAuth-приложений |
 | Доступ к Google Диску | `google.colab.auth` + `google-api-python-client` (Drive API v3) | Корректно работает с Google Docs/Sheets/Slides, перемещает файлы по `file_id` без скачивания и потери ссылок |
-| ИИ-классификация | `google-genai` (Gemini API, модель по умолчанию `gemini-2.5-flash`) | Быстрая и дешёвая пакетная классификация со Structured Outputs (`Pydantic` + JSON) |
+| ИИ-классификация | `google-genai` (Gemini API: `gemini-3.8-flash` / `gemini-3.6-flash` / `gemini-3.5-flash-lite` с автопроверкой доступных моделей) | Быстрая и дешёвая пакетная классификация со Structured Outputs (`Pydantic` + JSON) |
 | Извлечение текста | Drive API `export_media` / `get_media`, `pypdf`, `python-docx` | Чтение первых N символов документов для понимания смысла, а не только имени файла |
 | Предпросмотр и экспорт | `pandas` | Табличный просмотр плана сортировки, экспорт/импорт `sort_plan.csv` |
 
