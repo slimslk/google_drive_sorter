@@ -10,6 +10,7 @@ venv/
 .ipynb_checkpoints/
 *.csv
 drive_move_log*.json
+drive_sorter_*.jsonl
 sort_plan*.csv
 
 # Credentials & secrets
